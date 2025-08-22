@@ -1,0 +1,299 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.todo-item {
+    transition: all 0.3s ease;
+}
+
+.todo-item:hover {
+    transform: translateX(5px);
+}
+
+.completed {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.checkmark {
+    transition: all 0.3s ease;
+}
+
+.checkmark:hover {
+    transform: scale(1.1);
+}
+
+.delete-btn {
+    transition: all 0.3s ease;
+    opacity: 0;
+}
+
+.todo-item:hover .delete-btn {
+    opacity: 1;
+}
+
+/* Footer styling */
+footer {
+    margin-top: auto;
+}
+
+/* Container untuk konten utama */
+.container {
+    flex: 1;
+}
+
+/* Styling untuk task penting */
+.important-task {
+    border-left: 4px solid #f59e0b;
+}
+
+/* Styling untuk task yang overdue */
+.overdue {
+    background-color: #fef2f2;
+    border-left: 4px solid #ef4444;
+}
+
+.dark .overdue {
+    background-color: #7f1d1d;
+    border-left: 4px solid #dc2626;
+}
+
+/* Styling untuk date display */
+.task-date {
+    font-size: 0.75rem;
+    color: #6b7280;
+}
+
+.dark .task-date {
+    color: #9ca3af;
+}
+
+.overdue .task-date {
+    color: #ef4444;
+    font-weight: 500;
+}
+
+/* Error styling */
+.error {
+    border-color: #ef4444 !important;
+}
+
+/* Action buttons container */
+.action-buttons {
+    border-top: 1px solid #e5e7eb;
+}
+
+.dark .action-buttons {
+    border-top: 1px solid #374151;
+}
+
+/* Mobile-specific styles */
+@media (max-width: 640px) {
+    .todo-item {
+        padding: 0.75rem;
+    }
+    
+    .todo-item:hover {
+        transform: none;
+    }
+    
+    .delete-btn {
+        opacity: 1; /* Always show delete button on mobile */
+    }
+    
+    .checkmark {
+        min-width: 20px;
+        min-height: 20px;
+    }
+    
+    /* Improve touch targets for mobile */
+    button, input[type="checkbox"] {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    .filter-buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .filter-buttons button {
+        margin: 2px;
+        padding: 6px 8px;
+        font-size: 11px;
+    }
+
+    /* Action buttons on mobile */
+    .action-buttons {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .action-buttons button {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Tablet styles */
+@media (min-width: 641px) and (max-width: 768px) {
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    .todo-item {
+        padding: 1rem;
+    }
+
+    .action-buttons {
+        flex-direction: row;
+        gap: 0.75rem;
+    }
+
+    .action-buttons button {
+        width: auto;
+    }
+}
+
+/* Large mobile devices */
+@media (max-width: 480px) {
+    .task-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+    
+    .task-actions {
+        margin-top: 0.5rem;
+        justify-content: flex-start;
+        width: 100%;
+    }
+}
+
+/* High DPI devices */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .checkmark {
+        border-width: 1.5px;
+    }
+}
+
+/* Prevent zoom on iOS when focusing inputs */
+@media screen and (max-width: 768px) {
+    input, select, textarea {
+        font-size: 16px !important;
+    }
+}
+
+/* Safe area insets for notch phones */
+@supports(padding: max(0px)) {
+    .container {
+        padding-left: max(1rem, env(safe-area-inset-left));
+        padding-right: max(1rem, env(safe-area-inset-right));
+    }
+    
+    footer {
+        padding-left: max(1rem, env(safe-area-inset-left));
+        padding-right: max(1rem, env(safe-area-inset-right));
+    }
+}
+
+/* Improved focus styles for accessibility */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+/* Reduced motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+    .todo-item,
+    .checkmark,
+    .delete-btn,
+    .fade-in {
+        transition: none;
+        animation: none;
+    }
+    
+    .todo-item:hover {
+        transform: none;
+    }
+}
+
+/* Dark mode improvements */
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+    }
+}
+
+/* Print styles */
+@media print {
+    .bg-gradient-to-br,
+    .shadow-lg,
+    .rounded-xl {
+        background: white !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+    }
+    
+    .dark\:bg-gray-800 {
+        background: white !important;
+    }
+    
+    button,
+    input,
+    .theme-toggle {
+        display: none !important;
+    }
+}
+
+/* Notification styles */
+.notification {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 50;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    transform: translateX(100%);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.notification.success {
+    background-color: #10b981;
+    color: white;
+}
+
+.notification.error {
+    background-color: #ef4444;
+    color: white;
+}
+
+.notification.info {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.notification.show {
+    transform: translateX(0);
+    opacity: 1;
+}
